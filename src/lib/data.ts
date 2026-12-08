@@ -12,6 +12,9 @@ export const fahrschule = {
   whatsappNummer: "",
   assistentUrl: "https://teutopilot.de/demo/beispiel-fahrschule",
   teutopilotUrl: "https://teutopilot.de",
+  // Optional: eigenes Hero-Video (MP4 in /public ablegen, z. B. "/hero.mp4").
+  // Leer = selbst gezeichnete Nachtfahrt-Animation.
+  heroVideo: "",
 } as const;
 
 export const buerozeiten = [
@@ -47,7 +50,7 @@ export const klassen: {
     titel: "Pkw",
     text: "Der klassische Autoführerschein – auf Wunsch auch als Begleitetes Fahren ab 17.",
     icon: "auto",
-    tag: "auch ab 17",
+    tag: "Auch ab 17",
   },
   {
     id: "A",

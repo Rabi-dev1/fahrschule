@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 
 // next/font hostet die Schriften beim Build selbst – keine Anfrage an Google im Browser.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  axes: ["wdth"],
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1747d1",
+  themeColor: "#0b1220",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${bricolage.variable} ${figtree.variable} antialiased`}>
+    <html lang="de" className={`${archivo.variable} ${inter.variable} antialiased`}>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );

@@ -1,25 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0e1a2b;
-  --color-muted: #475467;
-  --color-line: #dbe3ee;
-  --color-paper: #f5f8fc;
+  /* Neutrale Basis: tiefes Nachtblau statt Schwarz */
+  --color-ink: #0b1220;
+  --color-ink-2: #111a2c;
+  --color-ink-3: #1b2740;
+  --color-muted: #4b5567;
+  --color-line: #e3e8ef;
+  --color-paper: #f4f6f9;
 
-  --color-brand: #1747d1;
-  --color-brand-dark: #0f2f8f;
-  --color-brand-deep: #0a1f5e;
-  --color-brand-soft: #eaf0ff;
+  /* Akzent 1: klares Blau für Links, Icons, Hervorhebungen */
+  --color-brand: #1f5bf0;
+  --color-brand-dark: #1543b8;
+  --color-brand-light: #7fa2ff;
+  --color-brand-soft: #edf2ff;
 
-  --color-go: #12814a;
-  --color-go-dark: #0d6439;
-  --color-go-bright: #34d58a;
-  --color-go-soft: #e4f6ec;
+  /* Akzent 2: frisches Grün für die Haupt-Aktion („Losfahren“) */
+  --color-go: #138a4d;
+  --color-go-dark: #0e6c3c;
+  --color-go-bright: #3ddc84;
+  --color-go-soft: #e6f6ed;
 
   --color-signal: #ffd23f;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -32,17 +39,32 @@ html {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 body {
   background: #ffffff;
   color: var(--color-ink);
+  font-feature-settings: "cv11", "ss01";
+}
+
+.font-display {
+  font-stretch: 112%;
 }
 
 :focus-visible {
   outline: 3px solid var(--color-brand);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-go-bright);
 }
 
 details > summary {
@@ -53,4 +75,18 @@ details > summary::-webkit-details-marker {
 }
 details[open] .faq-icon {
   transform: rotate(45deg);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.9s var(--ease-out-soft) both;
 }

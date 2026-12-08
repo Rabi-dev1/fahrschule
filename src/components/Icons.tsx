@@ -1,5 +1,6 @@
-// Selbst erstellte, dekorative Icons (alle aria-hidden). Texte stehen immer daneben.
+// Selbst erstellte Linien-Icons (alle aria-hidden). Texte stehen immer daneben.
 import type { SVGProps } from "react";
+import type { KlassenIcon } from "@/lib/data";
 
 type P = SVGProps<SVGSVGElement>;
 
@@ -54,6 +55,24 @@ export function IconClock(p: P) {
   );
 }
 
+export function IconCalendar(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...p}>
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function IconDocument(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...p}>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 3v5h5M9 13h6M9 17h4" />
+    </svg>
+  );
+}
+
 export function IconPin(p: P) {
   return (
     <svg viewBox="0 0 24 24" {...base} {...p}>
@@ -67,7 +86,7 @@ export function IconChat(p: P) {
   return (
     <svg viewBox="0 0 24 24" {...base} {...p}>
       <path d="M4 5h16v11H9l-5 4V5Z" />
-      <path d="M8 10h.01M12 10h.01M16 10h.01" strokeWidth={3} />
+      <path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" strokeWidth={3} />
     </svg>
   );
 }
@@ -90,14 +109,66 @@ export function IconWhatsApp(p: P) {
   );
 }
 
+/** Signet: Fahrbahn mit Mittellinie, die zum Horizont läuft. */
 export function LogoMark(p: P) {
-  // Lenkrad-Signet in einem abgerundeten Quadrat
   return (
     <svg viewBox="0 0 40 40" aria-hidden focusable={false} {...p}>
-      <rect width="40" height="40" rx="11" fill="#1747d1" />
-      <circle cx="20" cy="20" r="11" fill="none" stroke="#fff" strokeWidth="3.2" />
-      <circle cx="20" cy="20" r="3.2" fill="#34d58a" />
-      <path d="M9.5 18.5h7.3M23.2 18.5h7.3M20 23.2v7.3" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
+      <rect width="40" height="40" rx="9" fill="#1f5bf0" />
+      <path d="M16.5 9 9 31M23.5 9 31 31" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+      <path d="M20 12v3.5M20 19.5v4M20 27.5v3.5" stroke="#3ddc84" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
+}
+
+/** Linien-Icons für die Führerscheinklassen (64×40). */
+export function KlassenIconSvg({ icon, className }: { icon: KlassenIcon; className?: string }) {
+  const props = { viewBox: "0 0 64 40", ...base, strokeWidth: 1.8, className };
+  switch (icon) {
+    case "auto":
+      return (
+        <svg {...props}>
+          <path d="M6 29H4.5v-6.3c0-1.4 1-2.6 2.4-2.9l9.3-2 6.4-5.6a5 5 0 0 1 3.3-1.2h12.8a5 5 0 0 1 3.7 1.6l5.1 5.5 8.2 1.7a3 3 0 0 1 2.4 2.9V29H58" />
+          <path d="M21.5 29h21" />
+          <circle cx="16" cy="29" r="4.8" />
+          <circle cx="48" cy="29" r="4.8" />
+          <path d="M23 17.5h24M33.5 11.5v6" />
+        </svg>
+      );
+    case "motorrad":
+      return (
+        <svg {...props}>
+          <circle cx="13" cy="28" r="7" />
+          <circle cx="51" cy="28" r="7" />
+          <path d="M13 28l9-10h12l5 6h-14" />
+          <path d="M34 18l2.5-4.5H43" />
+          <path d="M44 9l7 19" />
+          <path d="M40.5 9h7" />
+          <path d="M22 18l-2-4h-5" />
+        </svg>
+      );
+    case "anhaenger":
+      return (
+        <svg {...props}>
+          <path d="M5 29H3.5v-5c0-1.1.8-2 1.9-2.2l5.6-1 4-3.7a3.6 3.6 0 0 1 2.5-1H25a3 3 0 0 1 2.4 1.2l3 4.1 2.1.6a2 2 0 0 1 1.5 1.9V29h-1" />
+          <path d="M15.8 29h6.4" />
+          <circle cx="11.5" cy="29" r="3.8" />
+          <circle cx="26.5" cy="29" r="3.8" />
+          <path d="M34 26h4" />
+          <rect x="38" y="12" width="23" height="14.5" rx="1.5" />
+          <circle cx="49.5" cy="29.5" r="3.8" />
+        </svg>
+      );
+    case "auffrischung":
+      return (
+        <svg {...props}>
+          <circle cx="32" cy="20" r="14" />
+          <circle cx="32" cy="20" r="3.5" />
+          <path d="M18.5 18h10M35.5 18h10M32 23.5V34" />
+          <path d="M55 8v6h-6" />
+          <path d="M55 14a24 24 0 0 0-7.5-7.8" />
+          <path d="M9 32v-6h6" />
+          <path d="M9 26a24 24 0 0 0 7.5 7.8" />
+        </svg>
+      );
+  }
 }

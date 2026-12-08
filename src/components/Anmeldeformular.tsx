@@ -32,7 +32,7 @@ function pruefe(daten: FormData): Fehler {
 }
 
 const feldKlasse =
-  "mt-1.5 block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none";
+  "mt-1.5 block w-full rounded-lg border bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none";
 
 export function Anmeldeformular() {
   const [fehler, setFehler] = useState<Fehler>({});
@@ -78,7 +78,7 @@ export function Anmeldeformular() {
         ref={(el) => el?.focus()}
         tabIndex={-1}
         role="status"
-        className="rounded-3xl border-2 border-go bg-go-soft p-8 text-center focus:outline-none"
+        className="rounded-xl border border-go/40 bg-go-soft p-8 text-center focus:outline-none"
       >
         <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-go text-white">
           <IconCheck className="size-8" />
@@ -91,7 +91,7 @@ export function Anmeldeformular() {
         <button
           type="button"
           onClick={reset}
-          className="mt-6 rounded-full border border-go px-5 py-2.5 font-semibold text-go-dark hover:bg-white"
+          className="mt-6 rounded-lg border border-go px-5 py-2.5 font-semibold text-go-dark hover:bg-white"
         >
           Formular erneut ausfüllen
         </button>
@@ -194,7 +194,7 @@ export function Anmeldeformular() {
         </p>
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-full bg-go px-7 py-3.5 text-base font-bold text-white shadow-sm hover:bg-go-dark"
+          className="inline-flex items-center justify-center rounded-lg bg-go px-7 py-3.5 text-base font-semibold transition-colors text-white shadow-sm hover:bg-go-dark"
         >
           Anfrage senden
         </button>

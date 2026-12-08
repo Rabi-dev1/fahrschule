@@ -11,8 +11,8 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
         <Link href="/" className="text-sm font-semibold text-brand underline-offset-2 hover:underline">
           ← Zurück zur Startseite
         </Link>
-        <h1 className="mt-4 font-display text-4xl font-extrabold tracking-tight">{title}</h1>
-        <div role="note" className="mt-6 rounded-2xl border-2 border-signal bg-signal/20 p-5">
+        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight">{title}</h1>
+        <div role="note" className="mt-6 rounded-xl border border-signal bg-signal/20 p-5">
           <p className="font-display text-lg font-bold">DEMO – Platzhalterseite</p>
           <p className="mt-1 leading-relaxed">
             Diese Seite gehört zu einer Demo-Website von Teutopilot. „Fahrschule Mustermann“ ist ein fiktiver Betrieb. Die folgenden

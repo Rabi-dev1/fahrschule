@@ -5,7 +5,7 @@ Beispiel-Website für eine **fiktive** Fahrschule in Bielefeld. Dient als Muster
 - Next.js 16 (App Router), Tailwind CSS 4, TypeScript
 - Komplett statisch, `noindex` (Meta-Tag + `X-Robots-Tag`-Header), keine Sitemap
 - Keine Cookies, kein Tracking, keine Google-Maps-Einbindung, Schriften lokal über `next/font`
-- Alle Grafiken sind eigene SVGs (`src/components/Illustrations.tsx`, `src/components/Icons.tsx`)
+- Alle Grafiken sind eigene SVGs; der bewegte Hero-Hintergrund ist eine selbst gezeichnete Canvas-Animation (`src/components/HeroBackground.tsx`). Optional echtes Video: MP4 nach `public/` legen und `heroVideo` in `src/lib/data.ts` setzen (Lizenz im Footer nennen)
 
 ## Entwicklung
 
