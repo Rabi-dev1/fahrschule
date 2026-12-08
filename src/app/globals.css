@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1a2b;
+  --color-muted: #475467;
+  --color-line: #dbe3ee;
+  --color-paper: #f5f8fc;
+
+  --color-brand: #1747d1;
+  --color-brand-dark: #0f2f8f;
+  --color-brand-deep: #0a1f5e;
+  --color-brand-soft: #eaf0ff;
+
+  --color-go: #12814a;
+  --color-go-dark: #0d6439;
+  --color-go-bright: #34d58a;
+  --color-go-soft: #e4f6ec;
+
+  --color-signal: #ffd23f;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Platz für den Sticky-Header beim Springen zu Ankern */
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
